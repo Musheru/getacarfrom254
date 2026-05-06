@@ -1,0 +1,18 @@
+{% for car in cars %}
+    <div>
+        <h3>{{ car.title }} ({{ car.year }})</h3>
+        <p>Price: KES {{ car.price }}</p>
+
+        {% if car.images.first %}
+            <img src="{{ car.images.first.image.url }}" width="300">
+        {% endif %}
+
+        <form method="POST" action="{% url 'mpesa_pay' car.id %}">
+            {% csrf_token %}
+            <input type="text" name="phone" placeholder="2547XXXXXXXX" required>
+            <button type="submit">Pay with Mpesa</button>
+        </form>
+    </div>
+{% empty %}
+    <p>No cars available.</p>
+{% endfor %}
